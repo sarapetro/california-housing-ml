@@ -1,8 +1,7 @@
 # Can a Model Beat the Income Guess?
 
 **Beat the Baseline · California Housing · The geography of value and the limits of prediction**
-
-[Notebook on GitHub](notebook.ipynb) · [Project Poster (PDF)](poster.pdf) · [Explore the California Housing Atlas (source)](docs/index.html) · [Dataset](data/raw/california_housing.csv)
+[Notebook](notebook.ipynb) · [Project Poster](poster.pdf) · [Interactive Atlas](https://sarapetro.github.io/california-housing-ml/) · [Dataset](data/raw/california_housing.csv)
 
 [![The geography of value: California's recorded housing values and a 43.3% reduction in test MAE](assets/california-atlas.svg)](assets/california-atlas.svg)
 

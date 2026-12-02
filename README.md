@@ -2,9 +2,7 @@
 
 **Beat the Baseline · California Housing · The geography of value and the limits of prediction**
 
-### [Read the executed notebook →](https://nbviewer.org/github/sarapetro/california-housing-ml/blob/main/notebook.ipynb)
-
-[Notebook on GitHub](notebook.ipynb) · [Explore the California Housing Atlas (source)](docs/index.html) · [Dataset](data/raw/california_housing.csv)
+[Notebook on GitHub](notebook.ipynb) · [Project Poster (PDF)](poster.pdf) · [Explore the California Housing Atlas (source)](docs/index.html) · [Dataset](data/raw/california_housing.csv)
 
 [![The geography of value: California's recorded housing values and a 43.3% reduction in test MAE](assets/california-atlas.svg)](assets/california-atlas.svg)
 
@@ -21,6 +19,18 @@ On the **4,128 held-out districts**, the tuned support vector regression (SVR) m
 | Income baseline | $64,506 | $62,774–$66,216 |
 | Tuned SVR | **$36,574** | $35,230–$37,811 |
 | Paired reduction | **$27,932** | $26,450–$29,335 |
+
+### Additional evaluation metrics
+
+| Method | RMSE | R² |
+| --- | ---: | ---: |
+| Training mean | $114,486 | -0.0002 |
+| Income baseline | $85,347 | 0.4441 |
+| Tuned SVR | $55,380 | 0.7660 |
+
+The tuned SVR outperforms both baselines across all
+three evaluation metrics, explaining 76.6% of the
+target variance. MAE remains the primary metric.
 
 The paired interval excludes zero, supporting improved performance on this evaluated sample. The test MAE is close to the cross-validation MAE of $36,615. Similar scores alone do not establish the absence of leakage or guarantee performance in new regions.
 
@@ -102,11 +112,13 @@ Visit [http://localhost:8000](http://localhost:8000). The Atlas needs no externa
 ## Project structure
 
 - `data/raw/` — cached California Housing dataset
-- `notebook.ipynb` — executed analysis and experimental record
-- `assets/california-atlas.svg` — pixel-map visualization
-- `docs/index.html` — interactive California Housing Atlas
-- `README.md` — findings, methodology and reproducibility guide
-
+- `notebook.ipynb` — complete executed analysis
+- `best_model.joblib` — trained SVR pipeline
+- `svr_tuning_results.csv` — hyperparameter tuning results
+- `poster.pdf` — final project poster
+- `assets/` — project visualizations
+- `docs/` — interactive California Housing Atlas
+- `README.md` — project documentation
 ## Team and sources
 
 **Team A: Sara Petro · Elona Tarja · Sarita Koci**

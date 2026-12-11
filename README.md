@@ -43,6 +43,11 @@ The pixels above represent **712 occupied 0.2° latitude × longitude cells**, a
 
 Training-set exploration revealed higher recorded values near coastal urban areas, especially San Francisco and Los Angeles. Income has the strongest individual linear correlation with house value (r = 0.69). Geographic features may be informative together even when their individual correlations are weak; the experiment does not isolate geography's contribution.
 
+<div align="center">
+  <img src="assets/geographical-house-values.png" alt="Geographical Distribution of House Values — training-set longitude and latitude scatterplot" width="75%">
+  <p><em>Original notebook visualization: recorded median house values in the training districts (1990 census data), not predicted prices.</em></p>
+</div>
+
 ## Why two baselines and two models?
 
 All five approaches use the same five cross-validation folds of the 16,512 training districts. Lower MAE is better.

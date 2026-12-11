@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="assets/portfolio-banner.svg" alt="California Housing — Can a Model Beat the Income Guess?" width="100%">
+</div>
+
 # Can a Model Beat the Income Guess?
 
 **Beat the Baseline · California Housing · The geography of value and the limits of prediction**

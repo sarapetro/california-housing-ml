@@ -23,17 +23,7 @@ On the **4,128 held-out districts**, the tuned support vector regression (SVR) m
 | Tuned SVR | **$36,574** | $35,230–$37,811 |
 | Paired reduction | **$27,932** | $26,450–$29,335 |
 
-### Additional evaluation metrics
-
-| Method | RMSE | R² |
-| --- | ---: | ---: |
-| Training mean | $114,486 | -0.0002 |
-| Income baseline | $85,347 | 0.4441 |
-| Tuned SVR | $55,380 | 0.7660 |
-
-The tuned SVR outperforms both baselines across all
-three evaluation metrics, explaining 76.6% of the
-target variance. MAE remains the primary metric.
+See the [evaluation and reproducibility guide](docs/evaluation-guide.md) for the held-out RMSE and R² results, model-selection protocol, and dataset preflight command.
 
 The paired interval excludes zero, supporting improved performance on this evaluated sample. The test MAE is close to the cross-validation MAE of $36,615. Similar scores alone do not establish the absence of leakage or guarantee performance in new regions.
 
@@ -47,22 +37,6 @@ Training-set exploration revealed higher recorded values near coastal urban area
   <img src="assets/geographical-house-values.png" alt="Geographical Distribution of House Values — training-set longitude and latitude scatterplot" width="75%">
   <p><em>Original notebook visualization: recorded median house values in the training districts (1990 census data), not predicted prices.</em></p>
 </div>
-
-## Why two baselines and two models?
-
-All five approaches use the same five cross-validation folds of the 16,512 training districts. Lower MAE is better.
-
-| Approach | Purpose | CV MAE |
-| --- | --- | ---: |
-| Training mean | Predict a constant training-set average. | $91,391 |
-| Income baseline | Predict the mean value of one of ten income groups. | $63,853 |
-| Linear regression | Use all eight features in a linear model. | $52,906 |
-| Default SVR | Capture nonlinear relationships with an RBF kernel. | $39,512 |
-| Tuned SVR | Select C = 10, gamma = 0.5, epsilon = 0.05 using training CV. | **$36,615** |
-
-Ridge regression barely improved linear regression ($52,902 vs. $52,906). The larger improvement was associated with the nonlinear model rather than regularization alone.
-
-The 80/20 random split uses seed 42. Exploratory analysis and model selection take place on training data; the baselines and SVR scaling are fitted inside each training fold. The selected model is refit on the training set and evaluated on the held-out set. Capped observations remain in the analysis.
 
 ## Where it struggles
 
